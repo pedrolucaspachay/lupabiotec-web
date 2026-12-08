@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LUPABIOTEC | Biotecnología Agrícola, Plantas In Vitro y Bioestimulantes</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['"Plus Jakarta Sans"', 'sans-serif'] },
+          colors: {
+            lupa: {
+              dark: '#0A3622',
+              primary: '#146C43',
+              accent: '#7AC143',
+              light: '#F2F9F5',
+              sand: '#F8FAF9'
+            }
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-white text-slate-800 antialiased">
+
+  <!-- FORMULARIO FANTASMA ESTÁTICO PARA QUE NETLIFY LO DETECTE SIEMPRE SIN ERROR 404 -->
+  <form name="contacto-lupabiotec" netlify netlify-honeypot="bot-field" hidden>
+    <input type="text" name="nombre" />
+    <input type="email" name="email" />
+    <input type="text" name="interes" />
+    <textarea name="mensaje"></textarea>
+  </form>
+
+  <!-- NAVBAR -->
+  <header class="fixed w-full top-0 z-50 bg-white/95 backdrop-blur-md border-b border-emerald-100">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+      <a href="#" class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-lupa-dark flex items-center justify-center text-lupa-accent font-extrabold text-xl shadow-sm">
+          L
+        </div>
+        <div>
+          <span class="text-xl font-extrabold tracking-tight text-lupa-dark block leading-none">LUPABIOTEC</span>
+          <span class="text-[11px] font-semibold uppercase tracking-widest text-lupa-primary">Biotecnología Vegetal</span>
+        </div>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-8 text-sm font-semibold text-slate-600">
+        <a href="#nosotros" class="hover:text-lupa-primary transition">Sobre Nosotros</a>
+        <a href="#soluciones" class="hover:text-lupa-primary transition">Soluciones y Productos</a>
+        <a href="#contacto" class="px-5 py-2.5 rounded-full bg-lupa-dark text-white hover:bg-lupa-primary transition shadow-sm">
+          Asesoría Técnica
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- CONTENEDOR DINÁMICO DE BLOQUES -->
+  <main id="page-blocks" class="pt-20 min-h-screen"></main>
+
+  <!-- FOOTER -->
+  <footer class="bg-lupa-dark text-emerald-100 py-14 border-t border-emerald-900">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid md:grid-cols-3 gap-10">
+      <div>
+        <span class="text-2xl font-extrabold text-white tracking-tight block mb-4">LUPABIOTEC</span>
+        <p class="text-sm text-emerald-200/80 leading-relaxed">
+          Innovación biotecnológica desde Manta, Ecuador. Propagación de plantas <em>in vitro</em>, mejoramiento genético vegetal y formulación de bioestimulantes de alto rendimiento.
+        </p>
+      </div>
+      <div>
+        <h4 class="text-white font-bold mb-4 uppercase text-xs tracking-wider">Líneas de Acción</h4>
+        <ul class="space-y-2 text-sm text-emerald-200/80">
+          <li>Propagación Clonal In Vitro</li>
+          <li>Mejoramiento Vegetal y Sanidad</li>
+          <li>LupaForce Amino (Bioestimulante)</li>
+          <li>LupaShield Marine (Protección Bio)</li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="text-white font-bold mb-4 uppercase text-xs tracking-wider">Contacto Directo</h4>
+        <p class="text-sm text-emerald-200/80 mb-2">Manta, Manabí - Ecuador</p>
+        <a href="https://wa.me/593962998622" target="_blank" rel="noopener" class="inline-flex items-center gap-2 mt-2 px-4 py-2 rounded-lg bg-lupa-accent text-lupa-dark font-bold text-sm hover:brightness-105 transition">
+          <i data-lucide="message-circle" class="w-4 h-4"></i> Escribir por WhatsApp
+        </a>
+      </div>
+    </div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-10 pt-8 border-t border-emerald-800/60 text-xs text-emerald-300/60 flex flex-col sm:flex-row justify-between items-center gap-4">
+      <p>© 2026 LUPABIOTEC. Todos los derechos reservados.</p>
+      <a href="/admin/" class="hover:text-white transition">Panel Administrativo</a>
+    </div>
+  </footer>
+
+  <script>
+    function escapeHTML(str) {
+      if (!str) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function renderBlocks(data) {
+      const container = document.getElementById('page-blocks');
+      if (!data || !Array.isArray(data.blocks)) return;
+      container.innerHTML = '';
+
+      data.blocks.forEach(block => {
+        if (block.type === 'hero') {
+          container.innerHTML += `
+            <section class="relative bg-lupa-dark text-white overflow-hidden">
+              <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 lg:py-28 grid lg:grid-cols-2 gap-12 items-center">
+                <div class="space-y-6 z-10">
+                  <span class="inline-block px-3.5 py-1.5 rounded-full bg-lupa-primary/60 border border-lupa-accent/40 text-lupa-accent text-xs font-bold tracking-widest uppercase">
+                    ${escapeHTML(block.badge)}
+                  </span>
+                  <h1 class="text-4xl sm:text-5xl lg:text-[3.25rem] font-extrabold leading-[1.12] tracking-tight">
+                    ${escapeHTML(block.title)}
+                  </h1>
+                  <p class="text-lg text-emerald-100/90 leading-relaxed max-w-xl">
+                    ${escapeHTML(block.subtitle)}
+                  </p>
+                  <div class="pt-2 flex flex-wrap gap-4">
+                    <a href="${escapeHTML(block.cta_link || '#soluciones')}" class="px-7 py-3.5 rounded-full bg-lupa-accent text-lupa-dark font-extrabold text-sm hover:brightness-105 transition shadow-lg shadow-lupa-accent/20">
+                      ${escapeHTML(block.cta_text)}
+                    </a>
+                    <a href="#nosotros" class="px-7 py-3.5 rounded-full border border-emerald-400/40 text-white font-semibold text-sm hover:bg-white/10 transition">
+                      Conocer Pilares
+                    </a>
+                  </div>
+                </div>
+                <div class="relative">
+                  <div class="rounded-3xl overflow-hidden shadow-2xl border-4 border-lupa-primary/40 aspect-[4/3] bg-lupa-primary/20">
+                    <img src="${escapeHTML(block.image)}" alt="Laboratorio LUPABIOTEC" class="w-full h-full object-cover" />
+                  </div>
+                </div>
+              </div>
+            </section>
+          `;
+        }
+
+        if (block.type === 'about_pillars') {
+          container.innerHTML += `
+            <section id="nosotros" class="py-20 lg:py-24 bg-white">
+              <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+                <p class="text-lupa-primary font-bold text-sm tracking-widest uppercase mb-3">
+                  ${escapeHTML(block.eyebrow)}
+                </p>
+                <h2 class="text-3xl sm:text-5xl font-extrabold text-slate-900 tracking-tight leading-tight max-w-3xl mb-6">
+                  ${escapeHTML(block.heading)}
+                </h2>
+                <p class="text-lg sm:text-xl text-slate-600 leading-relaxed max-w-3xl mb-14">
+                  ${escapeHTML(block.description)}
+                </p>
+
+                <div class="grid sm:grid-cols-2 gap-x-12 gap-y-10">
+                  <div class="flex items-center gap-5 p-4 rounded-2xl hover:bg-lupa-light transition">
+                    <div class="w-16 h-16 shrink-0 rounded-2xl bg-lupa-dark text-lupa-accent flex items-center justify-center shadow-md">
+                      <i data-lucide="${escapeHTML(block.pillar1_icon || 'flask-conical')}" class="w-8 h-8"></i>
+                    </div>
+                    <span class="text-lg font-bold text-slate-800">${escapeHTML(block.pillar1_title)}</span>
+                  </div>
+
+                  <div class="flex items-center gap-5 p-4 rounded-2xl hover:bg-lupa-light transition">
+                    <div class="w-16 h-16 shrink-0 rounded-2xl bg-lupa-dark text-lupa-accent flex items-center justify-center shadow-md">
+                      <i data-lucide="${escapeHTML(block.pillar2_icon || 'dna')}" class="w-8 h-8"></i>
+                    </div>
+                    <span class="text-lg font-bold text-slate-800">${escapeHTML(block.pillar2_title)}</span>
+                  </div>
+
+                  <div class="flex items-center gap-5 p-4 rounded-2xl hover:bg-lupa-light transition">
+                    <div class="w-16 h-16 shrink-0 rounded-2xl bg-lupa-dark text-lupa-accent flex items-center justify-center shadow-md">
+                      <i data-lucide="${escapeHTML(block.pillar3_icon || 'sprout')}" class="w-8 h-8"></i>
+                    </div>
+                    <span class="text-lg font-bold text-slate-800">${escapeHTML(block.pillar3_title)}</span>
+                  </div>
+
+                  <div class="flex items-center gap-5 p-4 rounded-2xl hover:bg-lupa-light transition">
+                    <div class="w-16 h-16 shrink-0 rounded-2xl bg-lupa-dark text-lupa-accent flex items-center justify-center shadow-md">
+                      <i data-lucide="${escapeHTML(block.pillar4_icon || 'microscope')}" class="w-8 h-8"></i>
+                    </div>
+                    <span class="text-lg font-bold text-slate-800">${escapeHTML(block.pillar4_title)}</span>
+                  </div>
+                </div>
+              </div>
+            </section>
+          `;
+        }
+
+        if (block.type === 'solutions') {
+          const cards = (block.items || []).map(item => `
+            <div class="bg-white rounded-3xl p-8 border border-emerald-100 shadow-sm hover:shadow-xl hover:-translate-y-1 transition duration-300 flex flex-col justify-between">
+              <div>
+                <span class="inline-block text-[11px] font-extrabold tracking-widest uppercase text-lupa-primary bg-lupa-light px-3 py-1 rounded-full mb-4">
+                  ${escapeHTML(item.tag)}
+                </span>
+                <h3 class="text-2xl font-extrabold text-slate-900 mb-3">${escapeHTML(item.title)}</h3>
+                <p class="text-slate-600 text-sm leading-relaxed mb-6">${escapeHTML(item.desc)}</p>
+              </div>
+              <div class="pt-4 border-t border-slate-100 flex items-center gap-2 text-xs font-bold text-lupa-dark">
+                <i data-lucide="check-circle-2" class="w-4 h-4 text-lupa-accent"></i>
+                <span>${escapeHTML(item.highlight)}</span>
+              </div>
+            </div>
+          `).join('');
+
+          container.innerHTML += `
+            <section id="soluciones" class="py-20 bg-lupa-sand border-y border-emerald-100/70">
+              <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-2xl mx-auto mb-14">
+                  <p class="text-lupa-primary font-bold text-xs tracking-widest uppercase mb-2">${escapeHTML(block.eyebrow)}</p>
+                  <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900">${escapeHTML(block.heading)}</h2>
+                </div>
+                <div class="grid md:grid-cols-3 gap-8">
+                  ${cards}
+                </div>
+              </div>
+            </section>
+          `;
+        }
+
+        if (block.type === 'contact') {
+          container.innerHTML += `
+            <section id="contacto" class="py-20 bg-white">
+              <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="bg-lupa-dark rounded-3xl p-8 sm:p-12 text-white shadow-xl">
+                  <div class="max-w-xl mb-8">
+                    <h2 class="text-3xl font-extrabold mb-3">${escapeHTML(block.heading)}</h2>
+                    <p class="text-emerald-100/85 text-sm">${escapeHTML(block.subtitle)}</p>
+                  </div>
+                  <form name="contacto-lupabiotec" method="POST" action="/#contacto" class="grid sm:grid-cols-2 gap-4">
+                    <input type="hidden" name="form-name" value="contacto-lupabiotec" />
+                    <input type="text" name="nombre" required placeholder="Nombre o Empresa Agrícola" class="px-4 py-3 rounded-xl bg-white/10 border border-emerald-400/30 text-white placeholder-emerald-200/60 focus:outline-none focus:border-lupa-accent" />
+                    <input type="email" name="email" required placeholder="Correo electrónico" class="px-4 py-3 rounded-xl bg-white/10 border border-emerald-400/30 text-white placeholder-emerald-200/60 focus:outline-none focus:border-lupa-accent" />
+                    <select name="interes" class="sm:col-span-2 px-4 py-3 rounded-xl bg-lupa-dark border border-emerald-400/30 text-white focus:outline-none focus:border-lupa-accent">
+                      <option value="Plantas In Vitro">Interés: Plantas In Vitro</option>
+                      <option value="Mejoramiento Vegetal">Interés: Mejoramiento Vegetal</option>
+                      <option value="LupaForce Amino / LupaShield Marine">Interés: Bioestimulantes (LupaForce Amino / LupaShield Marine)</option>
+                    </select>
+                    <textarea name="mensaje" rows="3" placeholder="Cuéntanos sobre tu cultivo, hectáreas o requerimiento técnico..." class="sm:col-span-2 px-4 py-3 rounded-xl bg-white/10 border border-emerald-400/30 text-white placeholder-emerald-200/60 focus:outline-none focus:border-lupa-accent"></textarea>
+                    <button type="submit" class="sm:col-span-2 py-3.5 rounded-xl bg-lupa-accent text-lupa-dark font-extrabold text-sm hover:brightness-105 transition">
+                      Enviar Solicitud Técnica
+                    </button>
+                  </form>
+                </div>
+              </div>
+            </section>
+          `;
+        }
+      });
+
+      if (window.lucide) {
+        lucide.createIcons();
+      }
+    }
+
+    fetch('/data/site.json?v=' + Date.now())
+      .then(res => res.json())
+      .then(data => renderBlocks(data));
+
+    if (window.netlifyIdentity) {
+      window.netlifyIdentity.on("init", user => {
+        if (!user) {
+          window.netlifyIdentity.on("login", () => {
+            document.location.href = "/admin/";
+          });
+        }
+      });
+    }
+  </script>
+</body>
+</html>
