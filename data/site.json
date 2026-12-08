@@ -1,0 +1,57 @@
+{
+  "blocks": [
+    {
+      "type": "hero",
+      "badge": "CIENCIA APLICADA AL CAMPO",
+      "title": "Biotecnología vegetal de precisión para cultivos más productivos.",
+      "subtitle": "Desarrollamos plantas élite mediante cultivo in vitro, programas de mejoramiento vegetal y bioestimulantes orgánicos de alta asimilación.",
+      "cta_text": "Explorar Soluciones",
+      "cta_link": "#soluciones",
+      "image": "https://images.unsplash.com/photo-1530836369250-ef72a3f5cda8?auto=format&fit=crop&w=1200&q=80"
+    },
+    {
+      "type": "about_pillars",
+      "eyebrow": "SOBRE LUPABIOTEC",
+      "heading": "SOLUCIONES DE RESPETO Y CIENCIA PARA EL CAMPO.",
+      "description": "Nacida con el propósito de producir y desarrollar soluciones e insumos biotecnológicos con excelencia, rigor científico y sostenibilidad para el agro moderno.",
+      "pillar1_icon": "flask-conical",
+      "pillar1_title": "Fertilizantes y bioestimulantes",
+      "pillar2_icon": "dna",
+      "pillar2_title": "Innovación biotecnológica",
+      "pillar3_icon": "sprout",
+      "pillar3_title": "Sostenibilidad agrícola",
+      "pillar4_icon": "microscope",
+      "pillar4_title": "Investigación seria y cultivo in vitro"
+    },
+    {
+      "type": "solutions",
+      "eyebrow": "PORTAFOLIO INTEGRAL",
+      "heading": "Nuestras Líneas Especializadas",
+      "items": [
+        {
+          "tag": "BIOTECNOLOGÍA VEGETAL",
+          "title": "Propagación de Plantas In Vitro",
+          "desc": "Producción masiva de material vegetal libre de patógenos, genéticamente uniforme y con alto vigor de enraizamiento en campo.",
+          "highlight": "Sanidad y genética certificada"
+        },
+        {
+          "tag": "I+D AGRÍCOLA",
+          "title": "Mejoramiento de Plantas",
+          "desc": "Selección clonal y protocolos de inducción de resistencia frente a estrés biótico y abiótico para maximizar el rendimiento por hectárea.",
+          "highlight": "Adaptabilidad y resistencia"
+        },
+        {
+          "tag": "NUTRICIÓN BIOESTIMULANTE",
+          "title": "LupaForce Amino & LupaShield Marine",
+          "desc": "Formulaciones líquidas orgánicas a base de aminoácidos libres y extractos marinos bioactivos que activan el metabolismo y defensa natural del cultivo.",
+          "highlight": "Línea de exportación y uso agrícola"
+        }
+      ]
+    },
+    {
+      "type": "contact",
+      "heading": "Impulsa el rendimiento de tu producción agrícola",
+      "subtitle": "Solicita fichas técnicas de nuestros bioestimulantes o agenda una asesoría sobre material vegetal in vitro."
+    }
+  ]
+}
