@@ -1,0 +1,67 @@
+backend:
+  name: git-gateway
+  branch: main
+
+media_folder: "images/uploads"
+public_folder: "/images/uploads"
+
+collections:
+  - name: "paginas"
+    label: "Diseño de Página Web"
+    files:
+      - label: "Página Principal LUPABIOTEC"
+        name: "inicio"
+        file: "data/site.json"
+        fields:
+          - label: "Bloques de la Página (Arrastra para reordenar)"
+            name: "blocks"
+            widget: "list"
+            types:
+              - label: "Portada Principal (Hero)"
+                name: "hero"
+                widget: "object"
+                fields:
+                  - { label: "Etiqueta superior", name: "badge", widget: "string" }
+                  - { label: "Título principal", name: "title", widget: "string" }
+                  - { label: "Subtítulo", name: "subtitle", widget: "text" }
+                  - { label: "Texto del botón", name: "cta_text", widget: "string" }
+                  - { label: "Enlace del botón", name: "cta_link", widget: "string", default: "#soluciones" }
+                  - { label: "Imagen de portada", name: "image", widget: "image" }
+
+              - label: "Sobre LUPABIOTEC y 4 Pilares"
+                name: "about_pillars"
+                widget: "object"
+                fields:
+                  - { label: "Texto pequeño superior", name: "eyebrow", widget: "string", default: "SOBRE LUPABIOTEC" }
+                  - { label: "Título grande", name: "heading", widget: "string" }
+                  - { label: "Párrafo descriptivo", name: "description", widget: "text" }
+                  - { label: "Pilar 1 - Texto", name: "pillar1_title", widget: "string" }
+                  - { label: "Pilar 1 - Ícono (flask-conical, dna, sprout, microscope)", name: "pillar1_icon", widget: "string", default: "flask-conical" }
+                  - { label: "Pilar 2 - Texto", name: "pillar2_title", widget: "string" }
+                  - { label: "Pilar 2 - Ícono", name: "pillar2_icon", widget: "string", default: "dna" }
+                  - { label: "Pilar 3 - Texto", name: "pillar3_title", widget: "string" }
+                  - { label: "Pilar 3 - Ícono", name: "pillar3_icon", widget: "string", default: "sprout" }
+                  - { label: "Pilar 4 - Texto", name: "pillar4_title", widget: "string" }
+                  - { label: "Pilar 4 - Ícono", name: "pillar4_icon", widget: "string", default: "microscope" }
+
+              - label: "Bloque de Soluciones y Productos"
+                name: "solutions"
+                widget: "object"
+                fields:
+                  - { label: "Subtítulo superior", name: "eyebrow", widget: "string" }
+                  - { label: "Título de sección", name: "heading", widget: "string" }
+                  - label: "Tarjetas de productos/servicios"
+                    name: "items"
+                    widget: "list"
+                    fields:
+                      - { label: "Categoría", name: "tag", widget: "string" }
+                      - { label: "Título", name: "title", widget: "string" }
+                      - { label: "Descripción", name: "desc", widget: "text" }
+                      - { label: "Dato destacado inferior", name: "highlight", widget: "string" }
+
+              - label: "Formulario de Contacto"
+                name: "contact"
+                widget: "object"
+                fields:
+                  - { label: "Título", name: "heading", widget: "string" }
+                  - { label: "Subtítulo", name: "subtitle", widget: "text" }
