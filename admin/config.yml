@@ -13,6 +13,22 @@ collections:
         name: "inicio"
         file: "data/site.json"
         fields:
+          - label: "Encabezado, Logo y Menú Superior"
+            name: "header"
+            widget: "object"
+            fields:
+              - { label: "Subir imagen del Logo (PNG/SVG transparente)", name: "logo_image", widget: "image", required: false }
+              - { label: "Nombre de la empresa", name: "brand_name", widget: "string", default: "LUPABIOTEC" }
+              - { label: "Subtítulo bajo el nombre", name: "brand_tagline", widget: "string", default: "BIOTECNOLOGÍA VEGETAL", required: false }
+              - { label: "Mostrar texto junto al logo subido", name: "show_text_with_logo", widget: "boolean", default: false }
+              - label: "Ítems del Menú (Arrastra para reordenar o agrega nuevos)"
+                name: "menu_items"
+                widget: "list"
+                fields:
+                  - { label: "Texto del enlace", name: "label", widget: "string" }
+                  - { label: "Destino (#nosotros, #soluciones, #contacto o enlace externo)", name: "url", widget: "string" }
+                  - { label: "¿Mostrar como botón verde oscuro?", name: "is_button", widget: "boolean", default: false }
+
           - label: "Bloques de la Página (Arrastra para reordenar)"
             name: "blocks"
             widget: "list"
