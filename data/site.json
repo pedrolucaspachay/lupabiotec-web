@@ -10,18 +10,18 @@
       "image": "https://images.unsplash.com/photo-1530836369250-ef72a3f5cda8?auto=format&fit=crop&w=1200&q=80"
     },
     {
-      "type": "about_pillars",
-      "eyebrow": "SOBRE LUPABIOTEC",
-      "heading": "SOLUCIONES DE RESPETO Y CIENCIA PARA EL CAMPO.",
-      "description": "Nacida con el propósito de producir y desarrollar soluciones e insumos biotecnológicos con excelencia, rigor científico y sostenibilidad para el agro moderno.",
-      "pillar1_icon": "flask-conical",
       "pillar1_title": "Fertilizantes y bioestimulantes",
-      "pillar2_icon": "dna",
       "pillar2_title": "Innovación biotecnológica",
-      "pillar3_icon": "sprout",
       "pillar3_title": "Sostenibilidad agrícola",
+      "heading": "SOLUCIONES DE RESPETO Y CIENCIA PARA EL CAMPO.",
+      "pillar4_title": "Investigación seria y cultivo in vitro",
+      "eyebrow": "SOBRE LUPABIOTEC",
       "pillar4_icon": "microscope",
-      "pillar4_title": "Investigación seria y cultivo in vitro"
+      "pillar3_icon": "sprout",
+      "pillar2_icon": "dna",
+      "pillar1_icon": "flask-conical",
+      "type": "about_pillars",
+      "description": "Nacida con el propósito de producir y desarrollar soluciones e insumos biotecnológicos con excelencia, rigor científico y sostenibilidad para el agro moderno."
     },
     {
       "type": "solutions",
@@ -53,5 +53,10 @@
       "heading": "Impulsa el rendimiento de tu producción agrícola",
       "subtitle": "Solicita fichas técnicas de nuestros bioestimulantes o agenda una asesoría sobre material vegetal in vitro."
     }
-  ]
+  ],
+  "header": {
+    "logo_image": "/images/uploads/logo-lupabiotec-png.png",
+    "brand_name": "LUPABIOTEC",
+    "show_text_with_logo": false
+  }
 }
