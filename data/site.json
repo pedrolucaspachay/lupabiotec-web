@@ -3,25 +3,25 @@
     {
       "type": "hero",
       "badge": "CIENCIA APLICADA AL CAMPO",
-      "title": "Biotecnología vegetal de precisión para cultivos más productivos.",
-      "subtitle": "Desarrollamos plantas élite mediante cultivo in vitro, programas de mejoramiento vegetal y bioestimulantes orgánicos de alta asimilación.",
+      "title": "Biotecnología vegetal aplicada para cultivos más productivos.",
+      "subtitle": "Desarrollamos plantas élite mediante cultivo in vitro, programas de mejoramiento vegetal, producción de biofertilizantes y bioestimulantes orgánicos de alta asimilación.",
       "cta_text": "Explorar Soluciones",
       "cta_link": "#soluciones",
       "image": "https://images.unsplash.com/photo-1530836369250-ef72a3f5cda8?auto=format&fit=crop&w=1200&q=80"
     },
     {
-      "pillar1_title": "Fertilizantes y bioestimulantes",
-      "pillar2_title": "Innovación biotecnológica",
-      "pillar3_title": "Sostenibilidad agrícola",
-      "heading": "SOLUCIONES DE RESPETO Y CIENCIA PARA EL CAMPO.",
-      "pillar4_title": "Investigación seria y cultivo in vitro",
+      "pillar1_title": "Propagación Clonal In Vitro",
+      "pillar2_title": "Mejoramiento Genético Vegetal",
+      "pillar3_title": "Bioestimulantes y Bio Nutrición ",
+      "heading": "CIENCIA Y BIOTECNOLOGÍA PARA EL CAMPO.",
+      "pillar4_title": "I+D+i agrícola",
       "eyebrow": "SOBRE LUPABIOTEC",
       "pillar4_icon": "microscope",
       "pillar3_icon": "sprout",
       "pillar2_icon": "dna",
       "pillar1_icon": "flask-conical",
       "type": "about_pillars",
-      "description": "Nacida con el propósito de producir y desarrollar soluciones e insumos biotecnológicos con excelencia, rigor científico y sostenibilidad para el agro moderno."
+      "description": "En LUPABIOTEC integramos laboratorio de cultivo de tejidos y formulación bioquímica en Manta, Manabí. Producimos clones in vitro de alta sanidad para el agro ecuatoriano y desarrollamos bioestimulantes marinos y aminoácidos para una agricultura más rentable y resiliente."
     },
     {
       "type": "solutions",
@@ -35,7 +35,7 @@
           "highlight": "Sanidad y genética certificada"
         },
         {
-          "tag": "I+D AGRÍCOLA",
+          "tag": "I+D+i AGRÍCOLA",
           "title": "Mejoramiento de Plantas",
           "desc": "Selección clonal y protocolos de inducción de resistencia frente a estrés biótico y abiótico para maximizar el rendimiento por hectárea.",
           "highlight": "Adaptabilidad y resistencia"
@@ -51,12 +51,13 @@
     {
       "type": "contact",
       "heading": "Impulsa el rendimiento de tu producción agrícola",
-      "subtitle": "Solicita fichas técnicas de nuestros bioestimulantes o agenda una asesoría sobre material vegetal in vitro."
+      "subtitle": "Solicita información de nuestros biofertilizantes y bioestimulantes o agenda una asesoría sobre material vegetal in vitro."
     }
   ],
   "header": {
     "logo_image": "/images/uploads/img_2380.png",
     "brand_name": "LUPABIOTEC",
-    "show_text_with_logo": true
+    "show_text_with_logo": true,
+    "menu_items": []
   }
 }
