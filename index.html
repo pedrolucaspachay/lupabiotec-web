@@ -35,6 +35,7 @@
   <form name="contacto-lupabiotec" netlify netlify-honeypot="bot-field" hidden>
     <input type="text" name="nombre" />
     <input type="email" name="email" />
+    <input type="text" name="ubicación_de_cultivo" />
     <input type="text" name="interes" />
     <textarea name="mensaje"></textarea>
   </form>
@@ -43,23 +44,16 @@
   <header id="site-header" class="fixed w-full top-0 z-50 transition-all duration-300 bg-transparent">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-28 flex items-center justify-between">
       
-      <!-- LOGO GRANDE -->
+      <!-- LOGO TRANSPARENTE -->
       <a href="#" id="brand-container" class="flex items-center gap-3 shrink-0">
-        <div class="w-14 h-14 rounded-2xl bg-lupa-accent/20 border border-lupa-accent flex items-center justify-center text-lupa-accent font-extrabold text-3xl">
-          L
-        </div>
-        <div>
-          <span class="text-2xl font-extrabold tracking-tight text-white block leading-none">LUPABIOTEC</span>
-          <span class="text-xs font-semibold tracking-wider text-lupa-accent">Tecnología en Plantas</span>
-        </div>
+        <img src="/images/uploads/img_2380.png" alt="LUPABIOTEC" class="h-24 w-auto object-contain drop-shadow-md" />
       </a>
 
-      <!-- MENÚ HORIZONTAL BLANCO + BOTÓN TELEFÓNICO CON BORDE LIMA -->
-      <nav id="main-nav" class="hidden lg:flex items-center gap-7 text-sm font-semibold text-white">
+      <!-- MENÚ ESTRATÉGICO (4 ENLACES + BOTÓN WHATSAPP) -->
+      <nav id="main-nav" class="hidden lg:flex items-center gap-8 text-sm font-semibold text-white">
         <a href="#" class="hover:text-lupa-accent transition">Inicio</a>
-        <a href="#soluciones" class="hover:text-lupa-accent transition">Catálogo</a>
-        <a href="#soluciones" class="hover:text-lupa-accent transition">Servicios</a>
-        <a href="#nosotros" class="hover:text-lupa-accent transition">Acerca de Nosotros</a>
+        <a href="#nosotros" class="hover:text-lupa-accent transition">Nosotros</a>
+        <a href="#soluciones" class="hover:text-lupa-accent transition">Soluciones y Productos</a>
         <a href="#contacto" class="hover:text-lupa-accent transition">Contacto</a>
         <a href="https://wa.me/593962998622" target="_blank" rel="noopener" class="px-5 py-2.5 rounded border border-lupa-accent text-lupa-accent font-bold hover:bg-lupa-accent hover:text-lupa-dark transition">
           +593 96 299 8622
@@ -73,9 +67,14 @@
     </div>
 
     <!-- MENÚ DESPLEGABLE MÓVIL -->
-    <div id="mobile-nav" class="hidden lg:hidden bg-lupa-dark/95 backdrop-blur-md border-b border-emerald-800 px-6 py-5 space-y-3"></div>
+    <div id="mobile-nav" class="hidden lg:hidden bg-lupa-dark/95 backdrop-blur-md border-b border-emerald-800 px-6 py-5 space-y-3">
+      <a href="#" class="block py-2 text-sm font-semibold text-white">Inicio</a>
+      <a href="#nosotros" class="block py-2 text-sm font-semibold text-white">Nosotros</a>
+      <a href="#soluciones" class="block py-2 text-sm font-semibold text-white">Soluciones y Productos</a>
+      <a href="#contacto" class="block py-2 text-sm font-semibold text-white">Contacto</a>
+      <a href="https://wa.me/593962998622" target="_blank" rel="noopener" class="block py-2 text-sm font-bold text-lupa-accent">+593 96 299 8622</a>
+    </div>
   </header>
-
   <!-- CONTENEDOR DINÁMICO DE BLOQUES (Sin pt-20 para que la foto de portada suba hasta arriba) -->
   <main id="page-blocks" class="min-h-screen"></main>
 
@@ -99,7 +98,7 @@
       </div>
       <div>
         <h4 class="text-white font-bold mb-4 uppercase text-xs tracking-wider">Contacto Directo</h4>
-        <p class="text-sm text-emerald-200/80 mb-2">Manta, Manabí - Ecuador</p>
+        <p class="text-sm text-emerald-200/80 mb-2">Manta, Manabí - Ecuador<br><span class="text-xs text-lupa-accent">Empresa miembro de la Cámara Empresarial de Manta (CAEM)</span></p>
         <a href="https://wa.me/593962998622" target="_blank" rel="noopener" class="inline-flex items-center gap-2 mt-2 px-4 py-2 rounded-lg bg-lupa-accent text-lupa-dark font-bold text-sm hover:brightness-105 transition">
           <i data-lucide="message-circle" class="w-4 h-4"></i> Escribir por WhatsApp
         </a>
@@ -168,7 +167,7 @@
 
     function renderBlocks(data) {
       if (!data) return;
-      renderHeader(data.header);
+      
 
       const container = document.getElementById('page-blocks');
       if (!Array.isArray(data.blocks)) return;
@@ -304,6 +303,7 @@
                     <input type="hidden" name="form-name" value="contacto-lupabiotec" />
                     <input type="text" name="nombre" required placeholder="Nombre o Empresa Agrícola" class="px-4 py-3 rounded-xl bg-white/10 border border-emerald-400/30 text-white placeholder-emerald-200/60 focus:outline-none focus:border-lupa-accent" />
                     <input type="email" name="email" required placeholder="Correo electrónico" class="px-4 py-3 rounded-xl bg-white/10 border border-emerald-400/30 text-white placeholder-emerald-200/60 focus:outline-none focus:border-lupa-accent" />
+                    <input type="text" name="cultivo_ubicacion" required placeholder="Cultivo principal y País / Provincia (ej. Banano - Los Ríos)" class="sm:col-span-2 px-4 py-3 rounded-xl bg-white/10 border border-emerald-400/30 text-white placeholder-emerald-200/60 focus:outline-none focus:border-lupa-accent" />
                     <select name="interes" class="sm:col-span-2 px-4 py-3 rounded-xl bg-lupa-dark border border-emerald-400/30 text-white focus:outline-none focus:border-lupa-accent">
                       <option value="Plantas In Vitro">Interés: Plantas In Vitro</option>
                       <option value="Mejoramiento Vegetal">Interés: Mejoramiento Vegetal</option>
