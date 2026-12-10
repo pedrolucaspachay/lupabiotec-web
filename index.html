@@ -107,7 +107,7 @@
       </div>
       <div>
         <h4 class="text-white font-bold mb-4 uppercase text-xs tracking-wider">Contacto Directo</h4>
-        <p class="text-sm text-emerald-200/80 mb-2">Manta - Manabí - Ecuador<br><span class="text-xs text-lupa-accent">Empresa miembro de la Cámara Empresarial de Manta (CAEM)</span></p>
+        <p class="text-sm text-emerald-200/80 mb-2">Manta, Manabí - Ecuador<br><span class="text-xs text-lupa-accent">Empresa miembro de la Cámara Empresarial de Manta (CAEM)</span></p>
         <div class="flex flex-wrap items-center gap-3 mt-3">
           <a href="https://wa.me/593962998622" target="_blank" rel="noopener" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-lupa-accent text-lupa-dark font-bold text-sm hover:brightness-105 transition">
             <i data-lucide="message-circle" class="w-4 h-4"></i> Escribir por WhatsApp
@@ -274,4 +274,115 @@
                     <div class="w-16 h-16 shrink-0 rounded-2xl bg-lupa-dark text-lupa-accent flex items-center justify-center shadow-md">
                       <i data-lucide="${escapeHTML(block.pillar4_icon || 'microscope')}" class="w-8 h-8"></i>
                     </div>
-                    <span class="text-lg font-bold text-slate
+                    <span class="text-lg font-bold text-slate-800">${escapeHTML(block.pillar4_title)}</span>
+                  </div>
+                </div>
+              </div>
+            </section>
+          `;
+        }
+
+        if (block.type === 'solutions') {
+          const cards = (block.items || []).map(item => `
+            <div class="bg-white rounded-3xl p-8 border border-emerald-100 shadow-sm hover:shadow-xl hover:-translate-y-1 transition duration-300 flex flex-col justify-between">
+              <div>
+                <span class="inline-block text-[11px] font-extrabold tracking-widest uppercase text-lupa-primary bg-lupa-light px-3 py-1 rounded-full mb-4">
+                  ${escapeHTML(item.tag)}
+                </span>
+                <h3 class="text-2xl font-extrabold text-slate-900 mb-3">${escapeHTML(item.title)}</h3>
+                <p class="text-slate-600 text-sm leading-relaxed mb-6">${escapeHTML(item.desc)}</p>
+              </div>
+              <div class="pt-4 border-t border-slate-100 flex items-center gap-2 text-xs font-bold text-lupa-dark">
+                <i data-lucide="check-circle-2" class="w-4 h-4 text-lupa-accent"></i>
+                <span>${escapeHTML(item.highlight)}</span>
+              </div>
+            </div>
+          `).join('');
+
+          container.innerHTML += `
+            <section id="soluciones" class="py-20 bg-lupa-sand border-y border-emerald-100/70">
+              <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-2xl mx-auto mb-14">
+                  <p class="text-lupa-primary font-bold text-xs tracking-widest uppercase mb-2">${escapeHTML(block.eyebrow)}</p>
+                  <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900">${escapeHTML(block.heading)}</h2>
+                </div>
+                <div class="grid md:grid-cols-3 gap-8">
+                  ${cards}
+                </div>
+              </div>
+            </section>
+          `;
+        }
+
+        if (block.type === 'contact') {
+          container.innerHTML += `
+            <section id="contacto" class="py-20 bg-white">
+              <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="bg-lupa-dark rounded-3xl p-8 sm:p-12 text-white shadow-xl">
+                  <div class="max-w-xl mb-8">
+                    <h2 class="text-3xl font-extrabold mb-3">${escapeHTML(block.heading)}</h2>
+                    <p class="text-emerald-100/85 text-sm">${escapeHTML(block.subtitle)}</p>
+                  </div>
+                  <form name="contacto-lupabiotec" method="POST" action="/#contacto" class="grid sm:grid-cols-2 gap-4">
+                    <input type="hidden" name="form-name" value="contacto-lupabiotec" />
+                    <input type="text" name="nombre" required placeholder="Nombre o Empresa Agrícola" class="px-4 py-3 rounded-xl bg-white/10 border border-emerald-400/30 text-white placeholder-emerald-200/60 focus:outline-none focus:border-lupa-accent" />
+                    <input type="email" name="email" required placeholder="Correo electrónico" class="px-4 py-3 rounded-xl bg-white/10 border border-emerald-400/30 text-white placeholder-emerald-200/60 focus:outline-none focus:border-lupa-accent" />
+                    <input type="text" name="cultivo_ubicacion" required placeholder="Cultivo principal y País / Provincia (ej. Banano - Los Ríos)" class="sm:col-span-2 px-4 py-3 rounded-xl bg-white/10 border border-emerald-400/30 text-white placeholder-emerald-200/60 focus:outline-none focus:border-lupa-accent" />
+                    <select name="interes" class="sm:col-span-2 px-4 py-3 rounded-xl bg-lupa-dark border border-emerald-400/30 text-white focus:outline-none focus:border-lupa-accent">
+                      <option value="Plantas In Vitro">Interés: Plantas In Vitro</option>
+                      <option value="Mejoramiento Vegetal">Interés: Mejoramiento Vegetal</option>
+                      <option value="LupaForce Amino / LupaShield Marine">Interés: Bioestimulantes (LupaForce Amino / LupaShield Marine)</option>
+                    </select>
+                    <textarea name="mensaje" rows="3" placeholder="Cuéntanos sobre tu cultivo, hectáreas o requerimiento técnico..." class="sm:col-span-2 px-4 py-3 rounded-xl bg-white/10 border border-emerald-400/30 text-white placeholder-emerald-200/60 focus:outline-none focus:border-lupa-accent"></textarea>
+                    <button type="submit" class="sm:col-span-2 py-3.5 rounded-xl bg-lupa-accent text-lupa-dark font-extrabold text-sm hover:brightness-105 transition">
+                      Enviar Solicitud Técnica
+                    </button>
+                  </form>
+                </div>
+              </div>
+            </section>
+          `;
+        }
+      });
+
+      if (window.lucide) {
+        lucide.createIcons();
+      }
+    }
+
+    // Cambia el fondo del menú a verde bosque al bajar con scroll
+    window.addEventListener('scroll', () => {
+      const header = document.getElementById('site-header');
+      if (window.scrollY > 40) {
+        header.classList.remove('bg-transparent');
+        header.classList.add('bg-lupa-dark/95', 'backdrop-blur-md', 'shadow-lg');
+      } else {
+        header.classList.add('bg-transparent');
+        header.classList.remove('bg-lupa-dark/95', 'backdrop-blur-md', 'shadow-lg');
+      }
+    });
+
+    document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+      document.getElementById('mobile-nav').classList.toggle('hidden');
+    });
+
+    if (window.lucide) {
+      lucide.createIcons();
+    }
+
+    fetch('/data/site.json?v=' + Date.now())
+      .then(res => res.json())
+      .then(data => renderBlocks(data));
+
+    if (window.netlifyIdentity) {
+      window.netlifyIdentity.on("init", user => {
+        if (!user) {
+          window.netlifyIdentity.on("login", () => {
+            document.location.href = "/admin/";
+          });
+        }
+      });
+    }
+  </script>
+</body>
+</html>
