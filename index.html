@@ -45,9 +45,12 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-28 flex items-center justify-between">
       
       <!-- LOGO TRANSPARENTE -->
-      <a href="#" id="brand-container" class="flex items-center gap-3 shrink-0">
-        <img src="/images/uploads/img_2380.png" alt="LUPABIOTEC" class="h-24 w-auto object-contain drop-shadow-md" />
-      </a>
+<a href="#" id="brand-container" class="flex items-center gap-3 shrink-0">
+  <img src="/images/uploads/img_2380.png" alt="LUPABIOTEC" class="h-24 w-auto object-contain drop-shadow-md" />
+  <div>
+    <span class="text-2xl font-extrabold tracking-tight text-white block leading-none">LUPABIOTEC</span>
+  </div>
+</a>
 
       <!-- MENÚ ESTRATÉGICO (4 ENLACES + BOTÓN WHATSAPP) -->
       <nav id="main-nav" class="hidden lg:flex items-center gap-8 text-sm font-semibold text-white">
@@ -127,16 +130,13 @@
       const showText = headerData.show_text_with_logo !== false;
 
       if (headerData.logo_image) {
-        brandContainer.innerHTML = `
-          <img src="${escapeHTML(headerData.logo_image)}" alt="${escapeHTML(headerData.brand_name || 'LUPABIOTEC')}" class="h-24 w-auto object-contain drop-shadow-md" />
-          ${showText ? `
-            <div class="ml-3">
-              <span class="text-2xl font-extrabold tracking-tight text-white block leading-none">${escapeHTML(headerData.brand_name || 'LUPABIOTEC')}</span>
-              ${headerData.brand_tagline ? `<span class="text-xs font-semibold tracking-wider text-lupa-accent block mt-1">${escapeHTML(headerData.brand_tagline)}</span>` : ''}
-            </div>
-          ` : ''}
-        `;
-      } else {
+      brandContainer.innerHTML = `
+        <img src="${escapeHTML(headerData.logo_image)}" alt="${escapeHTML(headerData.brand_name || 'LUPABIOTEC')}" class="h-24 w-auto object-contain drop-shadow-md" />
+        <div class="ml-3">
+          <span class="text-2xl font-extrabold tracking-tight text-white block leading-none">${escapeHTML(headerData.brand_name \vert{}\vert{} 'LUPABIOTEC')}</span>${headerData.brand_tagline ? `<span class="text-xs font-semibold tracking-wider text-lupa-accent block mt-1">${escapeHTML(headerData.brand_tagline)}</span>` : ''}
+        </div>
+      `;
+    } else {
         brandContainer.innerHTML = `
           <div class="w-14 h-14 rounded-2xl bg-lupa-accent/20 border border-lupa-accent flex items-center justify-center text-lupa-accent font-extrabold text-3xl">
             ${escapeHTML((headerData.brand_name || 'L').charAt(0))}
