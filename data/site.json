@@ -1,4 +1,16 @@
 {
+  "brand_name": "LUPABIOTEC",
+  "logo": "/images/uploads/img_2380.png",
+  "phone": "+593 96 299 8622",
+  "whatsapp": "593962998622",
+  "instagram_handle": "@lupa.biotec",
+  "instagram_url": "https://www.instagram.com/lupa.biotec/",
+  "nav": {
+    "inicio": "Inicio",
+    "nosotros": "Nosotros",
+    "soluciones": "Soluciones y Productos",
+    "contacto": "Contacto"
+  },
   "blocks": [
     {
       "type": "hero",
@@ -6,58 +18,108 @@
       "title": "Biotecnología vegetal aplicada para cultivos más productivos.",
       "subtitle": "Desarrollamos plantas élite mediante cultivo in vitro, programas de mejoramiento vegetal, producción de biofertilizantes y bioestimulantes orgánicos de alta asimilación.",
       "cta_text": "Explorar Soluciones",
-      "cta_link": "#soluciones",
-      "image": "https://images.unsplash.com/photo-1530836369250-ef72a3f5cda8?auto=format&fit=crop&w=1200&q=80"
+      "secondary_cta_text": "Conocer Pilares",
+      "image": "/images/uploads/hero-lab.jpg"
     },
     {
-      "pillar1_title": "Propagación Clonal In Vitro",
-      "pillar2_title": "Mejoramiento Genético Vegetal",
-      "pillar3_title": "Bioestimulantes y Bio Nutrición ",
-      "heading": "CIENCIA Y BIOTECNOLOGÍA PARA EL CAMPO.",
-      "pillar4_title": "I+D+i agrícola",
-      "eyebrow": "SOBRE LUPABIOTEC",
-      "pillar4_icon": "microscope",
-      "pillar3_icon": "sprout",
-      "pillar2_icon": "dna",
-      "pillar1_icon": "flask-conical",
-      "type": "about_pillars",
-      "description": "En LUPABIOTEC integramos laboratorio de cultivo de tejidos y formulación bioquímica en Manta, Manabí. Producimos clones in vitro de alta sanidad para el agro ecuatoriano y desarrollamos bioestimulantes marinos y aminoácidos para una agricultura más rentable y resiliente."
+      "type": "about",
+      "badge": "SOBRE LUPABIOTEC",
+      "title": "CIENCIA Y BIOTECNOLOGÍA PARA EL CAMPO.",
+      "description": "En LUPABIOTEC integramos laboratorio de cultivo de tejidos y formulación bioquímica en Manta, Manabí. Producimos clones in vitro de alta sanidad para el agro ecuatoriano y desarrollamos bioestimulantes marinos y aminoácidos de exportación para una agricultura más rentable y resiliente.",
+      "pillars": [
+        { "icon": "flask-conical", "label": "Propagación Clonal In Vitro" },
+        { "icon": "dna", "label": "Mejoramiento Genético Vegetal" },
+        { "icon": "sprout", "label": "Bioestimulantes y Bio Nutrición" },
+        { "icon": "microscope", "label": "I+D+i agrícola" }
+      ]
+    },
+    {
+      "type": "gallery",
+      "badge": "INFRAESTRUCTURA Y CULTIVOS",
+      "title": "De la Cámara de Cultivo al Invernadero",
+      "subtitle": "Material vegetal producido bajo protocolos estrictos de asepsia, trazabilidad genética y aclimatación controlada.",
+      "items": [
+        {
+          "stage": "LABORATORIO IN VITRO",
+          "title": "Multiplicación en Medio Estéril",
+          "description": "Micropropagación bajo flujo laminar con control preciso de reguladores de crecimiento y sanidad fitosanitaria.",
+          "image": "/images/uploads/hero-lab.jpg"
+        },
+        {
+          "stage": "INVERNADERO",
+          "title": "Aclimatación y Endurecimiento",
+          "description": "Adaptación gradual a condiciones ambientales para garantizar alto porcentaje de prendimiento en campo.",
+          "image": "/images/uploads/hero-lab.jpg"
+        },
+        {
+          "stage": "CULTIVO DE BANANO",
+          "title": "Clones Élite de Banano",
+          "description": "Plántulas vigorosas, genéticamente uniformes y libres de patógenos para renovación de plantaciones.",
+          "image": "/images/uploads/hero-lab.jpg"
+        },
+        {
+          "stage": "CULTIVO DE ARÁNDANO",
+          "title": "Propagación de Arándano",
+          "description": "Material vegetal seleccionado de alta calidad radicular para sistemas intensivos de producción.",
+          "image": "/images/uploads/hero-lab.jpg"
+        }
+      ]
     },
     {
       "type": "solutions",
-      "eyebrow": "PORTAFOLIO INTEGRAL",
-      "heading": "Nuestras Líneas Especializadas",
-      "items": [
+      "badge": "PORTAFOLIO INTEGRAL",
+      "title": "Nuestras Líneas Especializadas",
+      "cards": [
         {
           "tag": "BIOTECNOLOGÍA VEGETAL",
           "title": "Propagación de Plantas In Vitro",
-          "desc": "Producción masiva de material vegetal libre de patógenos, genéticamente uniforme y con alto vigor de enraizamiento en campo.",
+          "description": "Producción masiva de material vegetal libre de patógenos, genéticamente uniforme y con alto vigor de enraizamiento en campo.",
           "highlight": "Sanidad y genética certificada"
         },
         {
-          "tag": "I+D+i AGRÍCOLA",
+          "tag": "I+D+I AGRÍCOLA",
           "title": "Mejoramiento de Plantas",
-          "desc": "Selección clonal y protocolos de inducción de resistencia frente a estrés biótico y abiótico para maximizar el rendimiento por hectárea.",
+          "description": "Selección clonal y protocolos de inducción de resistencia frente a estrés biótico y abiótico para maximizar el rendimiento por hectárea.",
           "highlight": "Adaptabilidad y resistencia"
         },
         {
           "tag": "NUTRICIÓN BIOESTIMULANTE",
           "title": "LupaForce Amino & LupaShield Marine",
-          "desc": "Formulaciones líquidas orgánicas a base de aminoácidos libres y extractos marinos bioactivos que activan el metabolismo y defensa natural del cultivo.",
+          "description": "Formulaciones líquidas orgánicas a base de aminoácidos libres y extractos marinos bioactivos que activan el metabolismo y defensa natural del cultivo.",
           "highlight": "Línea de exportación y uso agrícola"
         }
       ]
     },
     {
       "type": "contact",
-      "heading": "Impulsa el rendimiento de tu producción agrícola",
-      "subtitle": "Solicita información de nuestros biofertilizantes y bioestimulantes o agenda una asesoría sobre material vegetal in vitro."
+      "title": "Impulsa el rendimiento de tu producción agrícola",
+      "subtitle": "Solicita información de nuestros biofertilizantes y bioestimulantes o agenda una asesoría sobre material vegetal in vitro.",
+      "placeholder_name": "Nombre o Empresa Agrícola",
+      "placeholder_email": "Correo electrónico",
+      "placeholder_crop": "Cultivo principal y País / Provincia (ej. Banano - Los Ríos)",
+      "interest_options": [
+        "Interés: Plantas In Vitro",
+        "Interés: LupaForce Amino / LupaShield Marine",
+        "Interés: Mejoramiento Vegetal e I+D+i",
+        "Interés: Distribución / Exportación de Bioestimulantes"
+      ],
+      "placeholder_message": "Cuéntanos sobre tu cultivo, hectáreas o requerimiento técnico...",
+      "button_text": "Enviar Solicitud Técnica"
     }
   ],
-  "header": {
-    "logo_image": "/images/uploads/img_2380.png",
-    "brand_name": "LUPABIOTEC",
-    "show_text_with_logo": true,
-    "menu_items": []
+  "footer": {
+    "description": "Innovación biotecnológica desde Manta, Ecuador. Propagación de plantas in vitro, mejoramiento genético vegetal y formulación de bioestimulantes de alto rendimiento.",
+    "lines_title": "LÍNEAS DE ACCIÓN",
+    "lines": [
+      "Propagación Clonal In Vitro",
+      "Mejoramiento Vegetal y Sanidad",
+      "LupaForce Amino (Bioestimulante)",
+      "LupaShield Marine (Protección Bio)"
+    ],
+    "contact_title": "CONTACTO DIRECTO",
+    "location": "Manta, Manabí - Ecuador",
+    "affiliation": "Empresa miembro de la Cámara Empresarial de Manta (CAEM)",
+    "whatsapp_text": "Escribir por WhatsApp",
+    "copyright": "© 2026 LUPABIOTEC. Todos los derechos reservados."
   }
 }
