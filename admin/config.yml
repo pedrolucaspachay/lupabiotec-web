@@ -7,77 +7,109 @@ public_folder: "/images/uploads"
 
 collections:
   - name: "paginas"
-    label: "Diseño de Página Web"
+    label: "Contenido del Sitio Web"
     files:
-      - label: "Página Principal LUPABIOTEC"
-        name: "inicio"
+      - label: "Página Principal (LUPABIOTEC)"
+        name: "home"
         file: "data/site.json"
         fields:
-          - label: "Encabezado, Logo y Menú Superior"
-            name: "header"
+          - { label: "Nombre de Marca", name: "brand_name", widget: "string" }
+          - { label: "Logo Principal", name: "logo", widget: "image" }
+          - { label: "Teléfono Visible", name: "phone", widget: "string" }
+          - { label: "Número WhatsApp (solo dígitos, ej. 593962998622)", name: "whatsapp", widget: "string" }
+          - { label: "Usuario Instagram (ej. @lupa.biotec)", name: "instagram_handle", widget: "string" }
+          - { label: "Enlace Instagram", name: "instagram_url", widget: "string" }
+          - label: "Menú Superior"
+            name: "nav"
             widget: "object"
             fields:
-              - { label: "Subir imagen del Logo (PNG/SVG transparente)", name: "logo_image", widget: "image", required: false }
-              - { label: "Nombre de la empresa", name: "brand_name", widget: "string", default: "LUPABIOTEC" }
-              - { label: "Subtítulo bajo el nombre", name: "brand_tagline", widget: "string", default: "BIOTECNOLOGÍA VEGETAL", required: false }
-              - { label: "Mostrar texto junto al logo subido", name: "show_text_with_logo", widget: "boolean", default: false }
-              - label: "Ítems del Menú (Arrastra para reordenar o agrega nuevos)"
-                name: "menu_items"
-                widget: "list"
-                fields:
-                  - { label: "Texto del enlace", name: "label", widget: "string" }
-                  - { label: "Destino (#nosotros, #soluciones, #contacto o enlace externo)", name: "url", widget: "string" }
-                  - { label: "¿Mostrar como botón verde oscuro?", name: "is_button", widget: "boolean", default: false }
-
-          - label: "Bloques de la Página (Arrastra para reordenar)"
+              - { label: "Enlace 1", name: "inicio", widget: "string" }
+              - { label: "Enlace 2", name: "nosotros", widget: "string" }
+              - { label: "Enlace 3", name: "soluciones", widget: "string" }
+              - { label: "Enlace 4", name: "contacto", widget: "string" }
+          - label: "Secciones de la Página"
             name: "blocks"
             widget: "list"
             types:
-              - label: "Portada Principal (Hero)"
+              - label: "Portada (Hero)"
                 name: "hero"
                 widget: "object"
                 fields:
-                  - { label: "Etiqueta superior", name: "badge", widget: "string" }
-                  - { label: "Título principal", name: "title", widget: "string" }
+                  - { label: "Etiqueta Superior", name: "badge", widget: "string" }
+                  - { label: "Título Principal", name: "title", widget: "string" }
                   - { label: "Subtítulo", name: "subtitle", widget: "text" }
-                  - { label: "Texto del botón", name: "cta_text", widget: "string" }
-                  - { label: "Enlace del botón", name: "cta_link", widget: "string", default: "#soluciones" }
-                  - { label: "Imagen de portada", name: "image", widget: "image" }
-
-              - label: "Sobre LUPABIOTEC y 4 Pilares"
-                name: "about_pillars"
+                  - { label: "Botón Principal", name: "cta_text", widget: "string" }
+                  - { label: "Botón Secundario", name: "secondary_cta_text", widget: "string" }
+                  - { label: "Imagen de Fondo", name: "image", widget: "image" }
+              - label: "Sobre Nosotros y Pilares"
+                name: "about"
                 widget: "object"
                 fields:
-                  - { label: "Texto pequeño superior", name: "eyebrow", widget: "string", default: "SOBRE LUPABIOTEC" }
-                  - { label: "Título grande", name: "heading", widget: "string" }
-                  - { label: "Párrafo descriptivo", name: "description", widget: "text" }
-                  - { label: "Pilar 1 - Texto", name: "pillar1_title", widget: "string" }
-                  - { label: "Pilar 1 - Ícono (flask-conical, dna, sprout, microscope)", name: "pillar1_icon", widget: "string", default: "flask-conical" }
-                  - { label: "Pilar 2 - Texto", name: "pillar2_title", widget: "string" }
-                  - { label: "Pilar 2 - Ícono", name: "pillar2_icon", widget: "string", default: "dna" }
-                  - { label: "Pilar 3 - Texto", name: "pillar3_title", widget: "string" }
-                  - { label: "Pilar 3 - Ícono", name: "pillar3_icon", widget: "string", default: "sprout" }
-                  - { label: "Pilar 4 - Texto", name: "pillar4_title", widget: "string" }
-                  - { label: "Pilar 4 - Ícono", name: "pillar4_icon", widget: "string", default: "microscope" }
-
-              - label: "Bloque de Soluciones y Productos"
+                  - { label: "Etiqueta", name: "badge", widget: "string" }
+                  - { label: "Título", name: "title", widget: "string" }
+                  - { label: "Descripción", name: "description", widget: "text" }
+                  - label: "Pilares"
+                    name: "pillars"
+                    widget: "list"
+                    fields:
+                      - { label: "Ícono (Lucide)", name: "icon", widget: "string" }
+                      - { label: "Nombre del Pilar", name: "label", widget: "string" }
+              - label: "Galería de Laboratorio y Cultivos"
+                name: "gallery"
+                widget: "object"
+                fields:
+                  - { label: "Etiqueta Superior", name: "badge", widget: "string" }
+                  - { label: "Título de Sección", name: "title", widget: "string" }
+                  - { label: "Subtítulo", name: "subtitle", widget: "text" }
+                  - label: "Fotografías y Tarjetas"
+                    name: "items"
+                    widget: "list"
+                    fields:
+                      - { label: "Etiqueta de Etapa (ej. LABORATORIO IN VITRO)", name: "stage", widget: "string" }
+                      - { label: "Título", name: "title", widget: "string" }
+                      - { label: "Descripción Breve", name: "description", widget: "text" }
+                      - { label: "Fotografía", name: "image", widget: "image" }
+              - label: "Líneas y Productos"
                 name: "solutions"
                 widget: "object"
                 fields:
-                  - { label: "Subtítulo superior", name: "eyebrow", widget: "string" }
-                  - { label: "Título de sección", name: "heading", widget: "string" }
-                  - label: "Tarjetas de productos/servicios"
-                    name: "items"
+                  - { label: "Etiqueta", name: "badge", widget: "string" }
+                  - { label: "Título", name: "title", widget: "string" }
+                  - label: "Tarjetas"
+                    name: "cards"
                     widget: "list"
                     fields:
                       - { label: "Categoría", name: "tag", widget: "string" }
                       - { label: "Título", name: "title", widget: "string" }
-                      - { label: "Descripción", name: "desc", widget: "text" }
-                      - { label: "Dato destacado inferior", name: "highlight", widget: "string" }
-
+                      - { label: "Descripción", name: "description", widget: "text" }
+                      - { label: "Destacado Inferior", name: "highlight", widget: "string" }
               - label: "Formulario de Contacto"
                 name: "contact"
                 widget: "object"
                 fields:
-                  - { label: "Título", name: "heading", widget: "string" }
+                  - { label: "Título", name: "title", widget: "string" }
                   - { label: "Subtítulo", name: "subtitle", widget: "text" }
+                  - { label: "Campo Nombre", name: "placeholder_name", widget: "string" }
+                  - { label: "Campo Correo", name: "placeholder_email", widget: "string" }
+                  - { label: "Campo Cultivo", name: "placeholder_crop", widget: "string" }
+                  - label: "Opciones del Menú Desplegable"
+                    name: "interest_options"
+                    widget: "list"
+                    field: { label: "Opción", name: "option", widget: "string" }
+                  - { label: "Campo Mensaje", name: "placeholder_message", widget: "string" }
+                  - { label: "Texto del Botón", name: "button_text", widget: "string" }
+          - label: "Pie de Página (Footer)"
+            name: "footer"
+            widget: "object"
+            fields:
+              - { label: "Descripción de la Empresa", name: "description", widget: "text" }
+              - { label: "Título Columna Líneas", name: "lines_title", widget: "string" }
+              - label: "Lista de Líneas de Acción"
+                name: "lines"
+                widget: "list"
+                field: { label: "Línea", name: "line", widget: "string" }
+              - { label: "Título Columna Contacto", name: "contact_title", widget: "string" }
+              - { label: "Ubicación", name: "location", widget: "string" }
+              - { label: "Afiliación Institucional", name: "affiliation", widget: "string" }
+              - { label: "Texto Botón WhatsApp", name: "whatsapp_text", widget: "string" }
+              - { label: "Texto Derechos Reservados", name: "copyright", widget: "string" }
