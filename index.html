@@ -29,6 +29,8 @@
 
   <!-- FORMULARIO ESTÁTICO OCULTO PARA DETECCIÓN DE NETLIFY FORMS -->
   <form name="contacto-lupabiotec" method="POST" data-netlify="true" netlify-honeypot="bot-field" hidden>
+    <input type="hidden" name="form-name" value="contacto-lupabiotec" />
+    <input type="text" name="bot-field" />
     <input type="text" name="nombre" />
     <input type="email" name="email" />
     <input type="tel" name="telefono" />
@@ -188,6 +190,10 @@
 
         try {
           const formData = new FormData(form);
+          if (!formData.get('form-name')) {
+            formData.set('form-name', 'contacto-lupabiotec');
+          }
+
           const response = await fetch('/', {
             method: 'POST',
             headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
@@ -199,10 +205,11 @@
             statusBox.textContent = '¡Solicitud enviada con éxito! Nuestro equipo técnico te contactará a la brevedad.';
             statusBox.className = 'p-4 rounded-lg bg-limebio-500/20 border border-limebio-400 text-limebio-400 text-sm font-semibold';
           } else {
-            throw new Error('Error en la respuesta del servidor');
+            throw new Error(`Error en la respuesta del servidor: ${response.status}`);
           }
         } catch (error) {
-          statusBox.textContent = 'No se pudo enviar el formulario en este momento. Por favor escríbenos directamente por WhatsApp o a contacto@lupabiotec.com.';
+          console.error('Error al enviar formulario:', error);
+          statusBox.textContent = 'No se pudo enviar el formulario en este momento. Por favor escríbenos directamente por WhatsApp o a info@lupabiotec.com.';
           statusBox.className = 'p-4 rounded-lg bg-red-500/20 border border-red-400 text-red-200 text-sm font-semibold';
         } finally {
           submitBtn.disabled = false;
